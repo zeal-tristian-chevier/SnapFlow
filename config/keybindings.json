@@ -1,0 +1,26 @@
+{
+  "layoutBindings": [],
+  "actionHotkeys": [
+    {
+      "id": "action-show-overlay",
+      "action": "ShowOverlay",
+      "key": "L",
+      "modifiers": "Windows, Shift",
+      "isEnabled": true
+    },
+    {
+      "id": "action-show-controls",
+      "action": "ShowControls",
+      "key": "K",
+      "modifiers": "Windows, Shift",
+      "isEnabled": true
+    },
+    {
+      "id": "action-cancel",
+      "action": "Cancel",
+      "key": "Escape",
+      "modifiers": "None",
+      "isEnabled": true
+    }
+  ]
+}

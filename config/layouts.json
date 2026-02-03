@@ -1,0 +1,76 @@
+[
+  {
+    "id": "builtin-half-split",
+    "name": "Half Split",
+    "description": "Two zones, 50/50 horizontal split",
+    "isBuiltIn": true,
+    "isEnabled": true,
+    "zones": [
+      { "id": "hs-left", "name": "Left", "x": 0, "y": 0, "width": 0.5, "height": 1, "order": 0 },
+      { "id": "hs-right", "name": "Right", "x": 0.5, "y": 0, "width": 0.5, "height": 1, "order": 1 }
+    ]
+  },
+  {
+    "id": "builtin-third-split",
+    "name": "Third Split",
+    "description": "Three zones, 33/33/33 horizontal split",
+    "isBuiltIn": true,
+    "isEnabled": true,
+    "zones": [
+      { "id": "ts-left", "name": "Left", "x": 0, "y": 0, "width": 0.333, "height": 1, "order": 0 },
+      { "id": "ts-center", "name": "Center", "x": 0.333, "y": 0, "width": 0.334, "height": 1, "order": 1 },
+      { "id": "ts-right", "name": "Right", "x": 0.667, "y": 0, "width": 0.333, "height": 1, "order": 2 }
+    ]
+  },
+  {
+    "id": "builtin-quarters",
+    "name": "Quarters",
+    "description": "Four zones in a 2x2 grid",
+    "isBuiltIn": true,
+    "isEnabled": true,
+    "zones": [
+      { "id": "q-tl", "name": "Top Left", "x": 0, "y": 0, "width": 0.5, "height": 0.5, "order": 0 },
+      { "id": "q-tr", "name": "Top Right", "x": 0.5, "y": 0, "width": 0.5, "height": 0.5, "order": 1 },
+      { "id": "q-bl", "name": "Bottom Left", "x": 0, "y": 0.5, "width": 0.5, "height": 0.5, "order": 2 },
+      { "id": "q-br", "name": "Bottom Right", "x": 0.5, "y": 0.5, "width": 0.5, "height": 0.5, "order": 3 }
+    ]
+  },
+  {
+    "id": "builtin-main-side",
+    "name": "Main + Side",
+    "description": "70/30 split with main content on left",
+    "isBuiltIn": true,
+    "isEnabled": true,
+    "zones": [
+      { "id": "ms-main", "name": "Main", "x": 0, "y": 0, "width": 0.7, "height": 1, "order": 0 },
+      { "id": "ms-side", "name": "Side", "x": 0.7, "y": 0, "width": 0.3, "height": 1, "order": 1 }
+    ]
+  },
+  {
+    "id": "builtin-main-stack",
+    "name": "Main + Stack",
+    "description": "Large main area with two stacked panels on right",
+    "isBuiltIn": true,
+    "isEnabled": true,
+    "zones": [
+      { "id": "mst-main", "name": "Main", "x": 0, "y": 0, "width": 0.6, "height": 1, "order": 0 },
+      { "id": "mst-top", "name": "Top Right", "x": 0.6, "y": 0, "width": 0.4, "height": 0.5, "order": 1 },
+      { "id": "mst-bottom", "name": "Bottom Right", "x": 0.6, "y": 0.5, "width": 0.4, "height": 0.5, "order": 2 }
+    ]
+  },
+  {
+    "id": "builtin-grid-6",
+    "name": "Grid 6",
+    "description": "Six zones in a 3x2 grid",
+    "isBuiltIn": true,
+    "isEnabled": true,
+    "zones": [
+      { "id": "g6-tl", "name": "Top Left", "x": 0, "y": 0, "width": 0.333, "height": 0.5, "order": 0 },
+      { "id": "g6-tc", "name": "Top Center", "x": 0.333, "y": 0, "width": 0.334, "height": 0.5, "order": 1 },
+      { "id": "g6-tr", "name": "Top Right", "x": 0.667, "y": 0, "width": 0.333, "height": 0.5, "order": 2 },
+      { "id": "g6-bl", "name": "Bottom Left", "x": 0, "y": 0.5, "width": 0.333, "height": 0.5, "order": 3 },
+      { "id": "g6-bc", "name": "Bottom Center", "x": 0.333, "y": 0.5, "width": 0.334, "height": 0.5, "order": 4 },
+      { "id": "g6-br", "name": "Bottom Right", "x": 0.667, "y": 0.5, "width": 0.333, "height": 0.5, "order": 5 }
+    ]
+  }
+]

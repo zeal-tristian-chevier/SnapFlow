@@ -1,0 +1,11 @@
+{
+  "startWithWindows": false,
+  "showOverlayAnimation": true,
+  "overlayOpacity": 0.85,
+  "showWindowPreviews": true,
+  "theme": "System",
+  "minimizeToTray": true,
+  "showNotifications": true,
+  "lastMonitorIndex": 0,
+  "layoutEditorGridSize": 12
+}

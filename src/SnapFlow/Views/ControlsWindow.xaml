@@ -1,0 +1,350 @@
+<Window x:Class="SnapFlow.Views.ControlsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:converters="clr-namespace:SnapFlow.Converters"
+        mc:Ignorable="d"
+        Title="SnapFlow Controls"
+        Width="600" Height="500"
+        MinWidth="500" MinHeight="400"
+        WindowStartupLocation="CenterScreen"
+        Background="#FF1E1E1E"
+        KeyDown="Window_KeyDown">
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+        <converters:InverseBooleanConverter x:Key="InverseBoolConverter"/>
+
+        <Style x:Key="TabButtonStyle" TargetType="RadioButton">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#FF9E9E9E"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="16,12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="0,0,0,2"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter Property="Foreground" Value="White"/>
+                    <Setter Property="BorderBrush" Value="#FF007ACC"/>
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ActionButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#FF3E3E42"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Margin" Value="4,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#FF505052"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button" BasedOn="{StaticResource ActionButtonStyle}">
+            <Setter Property="Background" Value="#FF007ACC"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#FF1C97EA"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="LayoutItemStyle" TargetType="Border">
+            <Setter Property="Background" Value="#FF2D2D30"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Margin" Value="0,4"/>
+            <Setter Property="Padding" Value="12"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Tab Header -->
+        <Border Grid.Row="0" Background="#FF2D2D30" Padding="8,0">
+            <StackPanel Orientation="Horizontal">
+                <RadioButton Content="Layouts" Style="{StaticResource TabButtonStyle}"
+                             IsChecked="True" Name="LayoutsTab" Checked="Tab_Checked"/>
+                <RadioButton Content="Settings" Style="{StaticResource TabButtonStyle}"
+                             Name="SettingsTab" Checked="Tab_Checked"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Content Area -->
+        <Grid Grid.Row="1" Margin="16">
+            <!-- Layouts Tab -->
+            <Grid Name="LayoutsPanel">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Toolbar -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
+                    <Button Content="+ New Layout"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Click="NewLayout_Click"/>
+                    <Button Content="Import"
+                            Style="{StaticResource ActionButtonStyle}"
+                            Click="Import_Click"/>
+                    <Button Content="Export"
+                            Style="{StaticResource ActionButtonStyle}"
+                            Click="Export_Click"/>
+                </StackPanel>
+
+                <!-- Layout List -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding Layouts}" Name="LayoutsList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource LayoutItemStyle}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- Enable Toggle -->
+                                        <CheckBox Grid.Column="0"
+                                                  IsChecked="{Binding Layout.IsEnabled}"
+                                                  VerticalAlignment="Center"
+                                                  Margin="0,0,12,0"
+                                                  Click="ToggleEnabled_Click"
+                                                  Tag="{Binding}"/>
+
+                                        <!-- Layout Info -->
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding Layout.Name}"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="White"
+                                                           FontSize="14"/>
+                                                <TextBlock Text="(Built-in)"
+                                                           Foreground="#FF6D6D6D"
+                                                           FontSize="11"
+                                                           Margin="8,0,0,0"
+                                                           VerticalAlignment="Center"
+                                                           Visibility="{Binding Layout.IsBuiltIn, Converter={StaticResource BoolToVis}}"/>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                                <TextBlock Foreground="#FF9E9E9E" FontSize="12">
+                                                    <Run Text="{Binding Layout.ZoneCount, Mode=OneWay}"/>
+                                                    <Run Text="zones"/>
+                                                </TextBlock>
+                                                <TextBlock Text=" • " Foreground="#FF6D6D6D"/>
+                                                <TextBlock Text="{Binding HotkeyDisplay}"
+                                                           Foreground="#FF007ACC"
+                                                           FontSize="12"/>
+                                            </StackPanel>
+                                        </StackPanel>
+
+                                        <!-- Action Buttons -->
+                                        <StackPanel Grid.Column="2"
+                                                    Orientation="Horizontal"
+                                                    VerticalAlignment="Center">
+                                            <Button Content="Apply"
+                                                    Style="{StaticResource PrimaryButtonStyle}"
+                                                    Click="ApplyLayout_Click"
+                                                    Tag="{Binding}"/>
+                                            <Button Content="Hotkey"
+                                                    Style="{StaticResource ActionButtonStyle}"
+                                                    Click="SetHotkey_Click"
+                                                    Tag="{Binding}"/>
+                                            <Button Content="Edit"
+                                                    Style="{StaticResource ActionButtonStyle}"
+                                                    Click="EditLayout_Click"
+                                                    Tag="{Binding}"
+                                                    IsEnabled="{Binding Layout.IsBuiltIn, Converter={StaticResource InverseBoolConverter}, FallbackValue=True}"/>
+                                            <Button Content="X"
+                                                    Style="{StaticResource ActionButtonStyle}"
+                                                    Background="#55D32F2F"
+                                                    Click="DeleteLayout_Click"
+                                                    Tag="{Binding}"
+                                                    IsEnabled="{Binding Layout.IsBuiltIn, Converter={StaticResource InverseBoolConverter}, FallbackValue=True}"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+
+            <!-- Settings Tab -->
+            <ScrollViewer Name="SettingsPanel" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="General Settings"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Foreground="White"
+                               Margin="0,0,0,16"/>
+
+                    <CheckBox Content="Start with Windows"
+                              IsChecked="{Binding Settings.StartWithWindows}"
+                              Foreground="White"
+                              Margin="0,8"/>
+
+                    <CheckBox Content="Minimize to tray on close"
+                              IsChecked="{Binding Settings.MinimizeToTray}"
+                              Foreground="White"
+                              Margin="0,8"/>
+
+                    <CheckBox Content="Show overlay animations"
+                              IsChecked="{Binding Settings.ShowOverlayAnimation}"
+                              Foreground="White"
+                              Margin="0,8"/>
+
+                    <CheckBox Content="Show notifications"
+                              IsChecked="{Binding Settings.ShowNotifications}"
+                              Foreground="White"
+                              Margin="0,8"/>
+
+                    <Separator Background="#FF3F3F46" Margin="0,16"/>
+
+                    <TextBlock Text="Overlay"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Foreground="White"
+                               Margin="0,0,0,16"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,8">
+                        <TextBlock Text="Overlay Opacity:"
+                                   Foreground="White"
+                                   VerticalAlignment="Center"
+                                   Width="120"/>
+                        <Slider Value="{Binding Settings.OverlayOpacity}"
+                                Minimum="0.5" Maximum="1.0"
+                                Width="200"
+                                VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding Settings.OverlayOpacity, StringFormat='{}{0:P0}'}"
+                                   Foreground="#FF9E9E9E"
+                                   Margin="8,0,0,0"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <Separator Background="#FF3F3F46" Margin="0,16"/>
+
+                    <TextBlock Text="Layout Editor"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Foreground="White"
+                               Margin="0,0,0,16"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,8">
+                        <TextBlock Text="Grid Size:"
+                                   Foreground="White"
+                                   VerticalAlignment="Center"
+                                   Width="120"/>
+                        <Slider Value="{Binding Settings.LayoutEditorGridSize}"
+                                Minimum="4" Maximum="24"
+                                Width="200"
+                                VerticalAlignment="Center"/>
+                        <TextBlock Foreground="#FF9E9E9E"
+                                   Margin="8,0,0,0"
+                                   VerticalAlignment="Center">
+                            <Run Text="{Binding Settings.LayoutEditorGridSize}"/>
+                            <Run Text="x"/>
+                            <Run Text="{Binding Settings.LayoutEditorGridSize}"/>
+                        </TextBlock>
+                    </StackPanel>
+
+                    <Button Content="Save Settings"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Margin="0,24,0,0"
+                            HorizontalAlignment="Left"
+                            Click="SaveSettings_Click"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- Hotkey Capture Overlay -->
+        <Border Grid.Row="0" Grid.RowSpan="3"
+                Background="#EE1E1E1E"
+                Visibility="{Binding IsCapturingHotkey, Converter={StaticResource BoolToVis}}"
+                Name="HotkeyCaptureOverlay">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="Set Hotkey"
+                           FontSize="24"
+                           FontWeight="Light"
+                           Foreground="White"
+                           HorizontalAlignment="Center"/>
+                <TextBlock Text="{Binding SelectedLayout.Layout.Name}"
+                           FontSize="14"
+                           Foreground="#FF9E9E9E"
+                           HorizontalAlignment="Center"
+                           Margin="0,8,0,0"/>
+
+                <Border Background="#FF2D2D30"
+                        CornerRadius="8"
+                        Padding="32,24"
+                        Margin="0,24,0,0"
+                        MinWidth="300">
+                    <TextBlock Text="{Binding CapturedHotkeyDisplay}"
+                               FontSize="20"
+                               Foreground="#FF007ACC"
+                               HorizontalAlignment="Center"/>
+                </Border>
+
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            Margin="0,24,0,0">
+                    <Button Content="Save"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Padding="24,10"
+                            Click="SaveHotkey_Click"/>
+                    <Button Content="Cancel"
+                            Style="{StaticResource ActionButtonStyle}"
+                            Padding="24,10"
+                            Click="CancelHotkey_Click"/>
+                    <Button Content="Clear"
+                            Style="{StaticResource ActionButtonStyle}"
+                            Padding="24,10"
+                            Click="ClearHotkey_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Status Bar -->
+        <Border Grid.Row="2" Background="#FF2D2D30" Padding="12,8">
+            <TextBlock Text="{Binding StatusMessage}"
+                       Foreground="#FF9E9E9E"
+                       FontSize="12"/>
+        </Border>
+    </Grid>
+</Window>
